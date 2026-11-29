@@ -3,7 +3,15 @@
   "outputDirectory": "dist",
   "redirects": [
     { "source": "/index.html", "destination": "/", "permanent": true },
-    { "source": "/docs/index.html", "destination": "/docs/", "permanent": true }, { "source": "/docs", "destination": "/docs/", "permanent": true }
+    { "source": "/docs/index.html", "destination": "/docs/", "permanent": true }, { "source": "/docs", "destination": "/docs/", "permanent": true },
+    { "source": "/assets/brushes/after-effects.png", "destination": "/assets/brushes/after-effects.webp", "permanent": true },
+    { "source": "/assets/brushes/brand-coral.png", "destination": "/assets/brushes/brand-coral.webp", "permanent": true },
+    { "source": "/assets/brushes/brand-magenta.png", "destination": "/assets/brushes/brand-magenta.webp", "permanent": true },
+    { "source": "/assets/brushes/brand-violet.png", "destination": "/assets/brushes/brand-violet.webp", "permanent": true },
+    { "source": "/assets/brushes/illustrator.png", "destination": "/assets/brushes/illustrator.webp", "permanent": true },
+    { "source": "/assets/brushes/indesign.png", "destination": "/assets/brushes/indesign.webp", "permanent": true },
+    { "source": "/assets/brushes/photoshop.png", "destination": "/assets/brushes/photoshop.webp", "permanent": true },
+    { "source": "/assets/brushes/premiere-pro.png", "destination": "/assets/brushes/premiere-pro.webp", "permanent": true }
   ],
   "headers": [
     {
