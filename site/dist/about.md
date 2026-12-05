@@ -3,7 +3,7 @@ title: "About Zach Shallbetter"
 description: "Meet Zach Shallbetter, the artist, designer and creative technologist behind Creative MCP, open local tools that connect AI agents to creative software."
 url: https://creativemcp.com/about.html
 author: Zach Shallbetter (https://creativemcp.com/about.html)
-modified: 2026-11-14T18:19:47-08:00
+modified: 2026-12-01T15:43:22-08:00
 site: Creative MCP (https://creativemcp.com/, index: https://creativemcp.com/llms.txt)
 copyright: © 2026 Zach Shallbetter (https://github.com/zachshallbetter/creative-mcp/blob/main/NOTICE.md)
 ---
@@ -69,7 +69,7 @@ Zach approaches creative software as an artist who builds his own tools. He want
 
 Artist · Designer · Creative technologist · Spokane, Washington
 
-[Portfolio zachshallbetter.com](https://zachshallbetter.com/) [GitHub github.com/zachshallbetter](https://github.com/zachshallbetter) [LinkedIn linkedin.com/in/zachshallbetter](https://linkedin.com/in/zachshallbetter)
+[Portfolio zachshallbetter.com](https://zachshallbetter.com/) [GitHub github.com/zachshallbetter](https://github.com/zachshallbetter) [LinkedIn linkedin.com/in/zachshallbetter](https://linkedin.com/in/zachshallbetter) [Judgment Machines: Creative MCP judgmentmachines.com/software/creative-mcp](https://judgmentmachines.com/software/creative-mcp)
 
 ## Ready to try it?
 
