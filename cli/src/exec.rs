@@ -266,19 +266,51 @@ pub fn call_tool(
 ) -> Result<String, String> {
     let (_, result) = session(command, args, Some(tool), timeout)?;
     let result = result.ok_or("no tool result")?;
-    if let Some(err) = result.get("error") {
-        return Err(err["message"]
-            .as_str()
-            .unwrap_or("tool call failed")
-            .to_string());
+    status_text(&result)
+}
+
+/// Verify a reply belongs to the outstanding request before interpreting its evidence.
+fn reply_result(reply: &Value, expected_id: u64) -> Result<&Value, String> {
+    if reply["jsonrpc"] != json!("2.0") || reply["id"].as_u64() != Some(expected_id) {
+        return Err(format!("invalid JSON-RPC envelope for request {expected_id}"));
     }
-    let text: Vec<&str> = result["result"]["content"]
-        .as_array()
-        .map(|c| c.iter().filter_map(|p| p["text"].as_str()).collect())
-        .unwrap_or_default();
-    let text = text.join("\n");
-    if result["result"]["isError"] == json!(true) {
-        return Err(text);
+    match (reply.get("result"), reply.get("error")) {
+        (Some(result), None) if result.is_object() => Ok(result),
+        (None, Some(error)) if error["code"].as_i64().is_some() && error["message"].is_string() => {
+            Err(format!("MCP request {expected_id}: {}", error["message"].as_str().unwrap_or_default()))
+        }
+        _ => Err(format!("invalid JSON-RPC result/error for request {expected_id}")),
+    }
+}
+
+fn validate_initialize(reply: &Value) -> Result<(), String> {
+    let result = reply_result(reply, 1)?;
+    let nonempty = |v: &Value| v.as_str().is_some_and(|s| !s.trim().is_empty());
+    if !nonempty(&result["protocolVersion"]) || !result["capabilities"].is_object()
+        || !nonempty(&result["serverInfo"]["name"]) || !nonempty(&result["serverInfo"]["version"])
+    {
+        return Err("incomplete MCP initialize result".into());
+    }
+    Ok(())
+}
+
+/// This installer consumes text status responses; a non-text tool result is not
+/// positive app-reachability evidence, even if another MCP client could use it.
+fn status_text(reply: &Value) -> Result<String, String> {
+    let result = reply_result(reply, 2)?;
+    let content = result["content"].as_array().ok_or("missing MCP tool content")?;
+    if result.get("isError").is_some_and(|v| !v.is_boolean()) {
+        return Err("invalid MCP tool isError flag".into());
+    }
+    let text = content.iter()
+        .filter(|p| p["type"] == json!("text"))
+        .filter_map(|p| p["text"].as_str())
+        .collect::<Vec<_>>().join("\n");
+    if result["isError"] == json!(true) {
+        return Err(if text.trim().is_empty() { "MCP tool reported an error".into() } else { text });
+    }
+    if text.trim().is_empty() {
+        return Err("no text status evidence in MCP tool result".into());
     }
     Ok(text)
 }
@@ -337,9 +369,9 @@ fn session(
             ));
         }
     };
-    if let Some(err) = init.get("error") {
+    if let Err(error) = validate_initialize(&init) {
         finish(child, stdin);
-        return Err(format!("initialize error: {err}"));
+        return Err(error);
     }
     let mut called = None;
     if let (Some(tool), Some(input)) = (tool, stdin.as_mut()) {
@@ -353,13 +385,18 @@ fn session(
             "{}",
             json!({ "jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": { "name": tool, "arguments": {} } })
         );
-        called = rx.recv_timeout(timeout).ok();
-        if called.is_none() {
-            finish(child, stdin);
-            return Err(format!(
-                "{tool} did not answer within {}s",
-                timeout.as_secs()
-            ));
+        match rx.recv_timeout(timeout) {
+            Ok(reply) => {
+                if let Err(error) = reply_result(&reply, 2) {
+                    finish(child, stdin);
+                    return Err(error);
+                }
+                called = Some(reply);
+            }
+            Err(_) => {
+                finish(child, stdin);
+                return Err(format!("{tool} did not answer within {}s", timeout.as_secs()));
+            }
         }
     }
     finish(child, stdin);
@@ -369,6 +406,47 @@ fn session(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn init_reply() -> Value {
+        json!({"jsonrpc":"2.0","id":1,"result":{
+            "protocolVersion":"2025-06-18","capabilities":{},
+            "serverInfo":{"name":"fixture","version":"1.0"}}})
+    }
+
+    #[test]
+    fn initialize_requires_correlated_and_complete_result() {
+        assert!(validate_initialize(&init_reply()).is_ok());
+        for (key, value) in [("id", json!(2)), ("jsonrpc", json!("1.0")),
+                             ("result", json!({})), ("error", json!({"code":-1,"message":"failed"}))] {
+            let mut reply = init_reply();
+            reply[key] = value;
+            assert!(validate_initialize(&reply).is_err(), "{reply}");
+        }
+        let mut reply = init_reply();
+        reply["result"]["serverInfo"]["version"] = json!("");
+        assert!(validate_initialize(&reply).is_err());
+    }
+
+    #[test]
+    fn status_requires_correlated_nonempty_text_evidence() {
+        let good = json!({"jsonrpc":"2.0","id":2,"result":{"content":[{"type":"text","text":"fixture"}]}});
+        assert_eq!(status_text(&good).unwrap(), "fixture");
+        let mut wrong_id = good.clone();
+        wrong_id["id"] = json!(1);
+        assert!(status_text(&wrong_id).is_err());
+        for content in [json!([]), json!([{"type":"text","text":" "}]), json!([{"type":"image","text":"not status"}])] {
+            let mut reply = good.clone();
+            reply["result"]["content"] = content;
+            assert!(status_text(&reply).is_err());
+        }
+        for flag in [json!(true), json!("false")] {
+            let mut reply = good.clone();
+            reply["result"]["isError"] = flag;
+            assert!(status_text(&reply).is_err());
+        }
+        assert!(status_text(&json!({"jsonrpc":"2.0","id":2,"error":{"code":-1,"message":"failed"}})).is_err());
+        assert!(status_text(&json!({"jsonrpc":"2.0","id":2,"error":"invalid"})).is_err());
+    }
 
     #[test]
     fn json_registration_backs_up_and_preserves_other_servers() {

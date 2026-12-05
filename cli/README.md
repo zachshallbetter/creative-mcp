@@ -56,3 +56,7 @@ Detection reads app bundles, `PATH` and client config files on your machine. Not
 - **Manual testing (2026-11-03, macOS):** detection found Illustrator, Photoshop, After Effects and Blender. `setup`, a second `setup` (no changes), `doctor` and `remove` were run end to end against a throwaway home directory with Claude Code (through the CLI bundled with Claude Desktop, and through `~/.claude.json`), Claude Desktop, Codex, Cursor and Gemini CLI. `doctor` reached a running Photoshop through `photoshop_status`.
 
 The tool list comes from the series catalogue, [`registry/registry.json`](../registry/registry.json), which is built into the binary. It is MIT licensed.
+
+### Verification boundary
+
+The stdio probe checks the expected JSON-RPC request ID and version, exclusive result/error, and required initialize fields. The status-tool probe requires nonempty text content and rejects tool errors. This does not validate the app-specific meaning of that text, supported protocol-version negotiation, or complete MCP conformance. #22 tracks explicit reachability and coverage verdicts; #24 tracks protocol verification. Synthetic regression cases are in `src/exec.rs`.
