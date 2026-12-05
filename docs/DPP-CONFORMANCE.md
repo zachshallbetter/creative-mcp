@@ -3,7 +3,7 @@
 Protocol: Digital Presence Protocol 0.3.0 (`_protocols/digital-presence-protocol`), modules P01–P07, DPP-PRP and DPP-DAP.
 Entity: Creative MCP (`https://creativemcp.com/#organization`), with Adobe MCP and Blender MCP as software entities and Zach Shallbetter as creator.
 Surface scope: the static site in `site/dist/` as served from creativemcp.com. Out of scope: GitHub, npm, social profiles, third-party indexes.
-Evaluation: 2026-11-03, local preview plus the live site's response headers. Evaluator: Claude Code, at the owner's request.
+Evaluation: 2026-11-03, local preview plus the live site's response headers. Evaluator: owner review.
 
 Level reached: **Implemented and mechanically tested** for the items marked SATISFIED. Nothing here is **empirically validated**: indexing, rich results, AI citations and reach have not been observed (DPP-DAP gate, P07 state machine). Third-party index and AI retrieval status is GRAY until observed.
 

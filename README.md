@@ -8,7 +8,7 @@ Creative MCP is a series of independent, open [Model Context Protocol](https://m
 | Tool | Repository | Install |
 | --- | --- | --- |
 | **Adobe MCP**: InDesign, Illustrator, Photoshop, After Effects, Premiere Pro, plus a cross-app coordinator | [adobe-mcp](https://github.com/zachshallbetter/adobe-mcp) | `brew install zachshallbetter/tap/adobe-mcp` or `npx -y adobe-mcp-suite` |
-| **Blender MCP**: Rust MCP server and companion Blender add-on | [blender-mcp-rs](https://github.com/zachshallbetter/blender-mcp-rs) | `brew install zachshallbetter/tap/blender-mcp` (v0.5.1) |
+| **Blender MCP**: Rust MCP server and companion Blender add-on | [blender-mcp-rs](https://github.com/zachshallbetter/blender-mcp-rs) | `brew install zachshallbetter/tap/blender-mcp` |
 
 Homebrew needs the tap first, once:
 
@@ -45,7 +45,7 @@ The site is plain HTML, CSS and JavaScript with no build step. Preview it with a
 python3 -m http.server 4173 --directory site/dist
 ```
 
-After changing the catalogue or page content, regenerate the derived files and check the result (CI runs the last step on every push):
+After changing the catalogue or page content, regenerate the derived files and check the result (CI runs the last step on pushes and pull requests that touch `site/**` or `registry/**`):
 
 ```sh
 python3 site/scripts/generate-catalogue.py      # Projects grid, series table, setup builder data, from registry/registry.json
@@ -81,5 +81,7 @@ carry their own status.
 Every capability claim uses one of **Documented**, **Implemented**, **Tested** or **Validated**. Planned work is labelled **Planned**. A lower level never implies a higher one.
 
 ## Licence
+
+Code is MIT, see [LICENSE](LICENSE). Site content, the Creative MCP name and artwork are all rights reserved; see [NOTICE.md](NOTICE.md).
 
 [![M8ven Score](https://m8ven.ai/badge/mcp/zachshallbetter-creative-mcp-uqcr85?v=fe216d203501d964cb91617d1ced51b3)](https://m8ven.ai/mcp/zachshallbetter-creative-mcp-uqcr85?s=readme)
