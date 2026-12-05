@@ -83,3 +83,5 @@ Every capability claim uses one of **Documented**, **Implemented**, **Tested** o
 ## Licence
 
 [![M8ven Score](https://m8ven.ai/badge/mcp/zachshallbetter-creative-mcp-uqcr85?v=fe216d203501d964cb91617d1ced51b3)](https://m8ven.ai/mcp/zachshallbetter-creative-mcp-uqcr85?s=readme)
+
+The installer’s MCP verification requires a correlated JSON-RPC initialize result with protocol version, capabilities and server identity. Its text-status probe also requires a correlated nonempty text result without a tool error. These checks establish a bounded protocol response, not full MCP conformance or app reachability; app-specific status evidence and missing coverage are tracked in #22.
