@@ -1,0 +1,24 @@
+{
+  "id": "source-map",
+  "title": "Creative MCP source layout",
+  "renderer": "file-packing",
+  "extractor": "repository-map",
+  "inputs": {
+    "include": [
+      "cli/**",
+      "registry/**",
+      "site/scripts/**",
+      "docs/**"
+    ],
+    "exclude": [
+      "docs/diagrams/**"
+    ],
+    "lines": true
+  },
+  "presentation": {
+    "rendererOptions": {
+      "measure": "lines",
+      "hideLockfiles": true
+    }
+  }
+}

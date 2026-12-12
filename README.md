@@ -30,6 +30,10 @@ To do it by hand, start at [creativemcp.com/start.html](https://creativemcp.com/
 
 ## What's in this repository
 
+[![Creative MCP source files grouped into the installer, catalogue, site scripts, and documentation.](docs/diagrams/source-map-dark.png)](docs/diagrams/source-map-dark.png)
+
+Generated with [GitHub Next’s Projections](https://github.com/githubnext/projections) from [cli](https://github.com/zachshallbetter/creative-mcp/tree/229a8be3f07490da6800e1620da430328366af92/cli), [registry](https://github.com/zachshallbetter/creative-mcp/tree/229a8be3f07490da6800e1620da430328366af92/registry), [scripts](https://github.com/zachshallbetter/creative-mcp/tree/229a8be3f07490da6800e1620da430328366af92/site/scripts), [docs](https://github.com/zachshallbetter/creative-mcp/tree/229a8be3f07490da6800e1620da430328366af92/docs) at `229a8be3`. Refresh locally with `./docs/diagrams/refresh.sh <git-revision>` and update the source link to that revision.
+
 | Path | Contents |
 | --- | --- |
 | [`site/`](site) | creativemcp.com: static pages in `site/dist`, generator scripts in `site/scripts`, Vercel config |
