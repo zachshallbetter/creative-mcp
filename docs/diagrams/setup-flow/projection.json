@@ -1,0 +1,12 @@
+{
+  "id": "creative-setup-flow",
+  "title": "How Creative MCP sets up your tools",
+  "extractor": {
+    "command": ["node", "docs/diagrams/setup-flow/route.mjs"],
+    "sources": ["docs/diagrams/setup-flow/route.mjs"]
+  },
+  "renderer": "architecture",
+  "presentation": {
+    "rendererOptions": { "colorBy": "kind", "icon": "/data/icon" }
+  }
+}
