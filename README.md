@@ -5,6 +5,17 @@ Created by [Zach Shallbetter](https://zachshallbetter.com/) · [creativemcp.com]
 
 Creative MCP is a series of independent, open [Model Context Protocol](https://modelcontextprotocol.io) implementations for creative software. Each tool lives in its own repository. This repository is the series' home: the website and docs, the catalogue of tools, the `creative-mcp` installer and the conventions every tool follows.
 
+## How setup works
+
+`creative-mcp setup` detects the apps and clients you use, shows what it plans to install, and checks that configured MCP servers respond.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/diagrams/setup-flow/routes-still-dark.png">
+  <img alt="Creative MCP detects apps and clients, shows the plan, installs and registers servers, then checks their replies." src="docs/diagrams/setup-flow/routes-dark.png">
+</picture>
+
+[Still image](docs/diagrams/setup-flow/routes-still-dark.png) · [Source and replay](docs/diagrams/setup-flow/README.md) · [GitHub Next Projections](https://github.com/githubnext/projections).
+
 | Tool | Repository | Install |
 | --- | --- | --- |
 | **Adobe MCP**: InDesign, Illustrator, Photoshop, After Effects, Premiere Pro, plus a cross-app coordinator | [adobe-mcp](https://github.com/zachshallbetter/adobe-mcp) | `brew install zachshallbetter/tap/adobe-mcp` or `npx -y adobe-mcp-suite` |
@@ -30,9 +41,7 @@ To do it by hand, start at [creativemcp.com/start.html](https://creativemcp.com/
 
 ## What's in this repository
 
-[![Creative MCP source files grouped into the installer, catalogue, site scripts, and documentation.](docs/diagrams/source-map-dark.png)](docs/diagrams/source-map-dark.png)
-
-Generated with [GitHub Next’s Projections](https://github.com/githubnext/projections) from [cli](https://github.com/zachshallbetter/creative-mcp/tree/229a8be3f07490da6800e1620da430328366af92/cli), [registry](https://github.com/zachshallbetter/creative-mcp/tree/229a8be3f07490da6800e1620da430328366af92/registry), [scripts](https://github.com/zachshallbetter/creative-mcp/tree/229a8be3f07490da6800e1620da430328366af92/site/scripts), [docs](https://github.com/zachshallbetter/creative-mcp/tree/229a8be3f07490da6800e1620da430328366af92/docs) at `229a8be3`. Refresh locally with `./docs/diagrams/refresh.sh <git-revision>` and update the source link to that revision.
+[Browse the full source map and refresh instructions](docs/diagrams/README.md).
 
 | Path | Contents |
 | --- | --- |
