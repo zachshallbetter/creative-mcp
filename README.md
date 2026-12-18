@@ -21,6 +21,8 @@ Creative MCP is a series of independent, open [Model Context Protocol](https://m
 | **Adobe MCP**: InDesign, Illustrator, Photoshop, After Effects, Premiere Pro, plus a cross-app coordinator | [adobe-mcp](https://github.com/zachshallbetter/adobe-mcp) | `brew install zachshallbetter/tap/adobe-mcp` or `npx -y adobe-mcp-suite` |
 | **Blender MCP**: Rust MCP server and companion Blender add-on | [blender-mcp-rs](https://github.com/zachshallbetter/blender-mcp-rs) | `brew install zachshallbetter/tap/blender-mcp` |
 
+The current Adobe Homebrew package bundles Illustrator 0.9.0. For Illustrator 0.9.2, use the standalone npm setup in the [Adobe setup guide](https://creativemcp.com/docs/getting-started.html#clients).
+
 Homebrew needs the tap first, once:
 
 ```sh

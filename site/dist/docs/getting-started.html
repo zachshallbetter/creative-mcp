@@ -254,7 +254,7 @@ try { var storedTheme = localStorage.getItem("adobe-mcp-theme"); document.docume
           <li><strong>macOS or Windows</strong> for the listed desktop server integrations. macOS may prompt you to authorize Terminal or Node to control an Adobe app in System Settings → Privacy &amp; Security → Automation.</li>
           <li><strong>The corresponding Adobe desktop app</strong> installed on the same computer. InDesign, Illustrator, Photoshop and After Effects guides specify 2023+; Premiere Pro requires 25.6+ and its MCP Bridge UXP plugin loaded.</li>
           <li><strong>An MCP client</strong> that can launch a command with arguments and environment variables and communicate over stdio.</li>
-          <li><strong>Premiere Pro only:</strong> the UXP Developer Tool, to load the server’s plugin. The plugin’s port and bridge token must match the server’s. The <a href="/docs/implementations/premiere.html">Premiere Pro guide</a> walks through it.</li>
+          <li><strong>Premiere Pro only:</strong> install the MCP Bridge plugin with <code>npx -y adobe-mcp-premiere install-plugin</code>, then open its panel in Premiere Pro. The plugin’s port and any configured token must match the server’s. The <a href="/docs/implementations/premiere.html">Premiere Pro guide</a> walks through it.</li>
         </ul>
         <p>Adobe app versions and backend support can differ by operation. Consult the app guide and the tool's <code>help</code> response for version-specific behavior.</p>
       </section>
@@ -300,11 +300,11 @@ creative-mcp setup</code></pre>
   "mcpServers": {
     "illustrator": {
       "command": "npx",
-      "args": ["-y", "adobe-mcp-illustrator@0.9.1"]
+      "args": ["-y", "adobe-mcp-illustrator@0.9.2"]
     }
   }
 }</code></pre>
-        <p>Pin the package version when you need repeatable team setups; check npm for the current published version before updating the pin.</p>
+        <p>Illustrator 0.9.2 fixes the startup error in 0.9.1. If your client pins 0.9.1, update the pin and reconnect. Check npm before updating shared setup instructions.</p>
         <h3>Install with Homebrew</h3>
         <p>On macOS, the Creative MCP tap installs the Suite coordinator and every app server onto your <code>PATH</code>, so clients can launch them without <code>npx</code>. On Windows, use the npx setup above. Homebrew 7 and later asks you to trust a third-party tap once.</p>
         <pre tabindex="0"><code>brew tap zachshallbetter/tap
@@ -315,7 +315,7 @@ claude mcp add indesign -- adobe-mcp-indesign
 claude mcp add illustrator -- adobe-mcp-illustrator
 claude mcp add photoshop -- adobe-mcp-photoshop
 claude mcp add aftereffects -- adobe-mcp-aftereffects
-claude mcp add premiere -- adobe-mcp-premiere</code></pre><p>Register only the servers for the apps you have; <code>creative-mcp setup</code> does that for you.</p>
+claude mcp add premiere -- adobe-mcp-premiere</code></pre><p>Register the servers for the apps you have. <code>creative-mcp setup</code> can register them for you. The current Homebrew formula installs Suite 0.3.0, which includes Illustrator 0.9.0. To run Illustrator 0.9.2, use the standalone npm configuration above.</p>
       </section>
 
       <section class="doc-section" id="suite">
@@ -356,7 +356,7 @@ claude mcp add premiere -- adobe-mcp-premiere</code></pre><p>Register only the s
           <div class="doc-card"><span class="tag">Desktop automation</span><h3>After Effects</h3><p>Review composition and layer targeting, time/keyframe conventions, render queue behavior, file access and script timeout settings.</p><p><a href="/docs/implementations/aftereffects.html">Read the After Effects guide ↗</a></p></div>
           <div class="doc-card"><span class="tag">UXP plugin bridge</span><h3>Premiere Pro</h3><p>Load the MCP Bridge panel, match its port and optional token to the server, and understand its tested status and API-version limits.</p><p><a href="/docs/implementations/premiere.html">Read the Premiere Pro guide ↗</a></p></div>
         </div>
-        <div class="callout"><p><strong>Premiere Pro validation status:</strong> the repository guide says the server has not yet been tested against a real Premiere Pro session. Script checks and a stand-in test DOM do not establish live-app validation. See the guide’s “What is not certain yet” section.</p></div>
+        <div class="callout"><p><strong>Premiere Pro validation status:</strong> the installer, bridge connection and status probe were verified on Premiere Pro 27.0 on macOS. The editing scripts have static and stubbed test coverage. Live editing-tool validation is pending.</p></div>
       </section>
 
       <section class="doc-section" id="workflows">
