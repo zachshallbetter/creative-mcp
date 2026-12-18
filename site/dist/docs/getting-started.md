@@ -3,7 +3,7 @@ title: "Getting Started"
 description: "Setup, configuration, workflows, troubleshooting and safety guidance for Creative MCP implementations, including Adobe MCP and Blender MCP."
 url: https://creativemcp.com/docs/getting-started.html
 author: Zach Shallbetter (https://creativemcp.com/about.html)
-modified: 2026-11-14T18:34:36-08:00
+modified: 2026-12-18T00:33:32-08:00
 site: Creative MCP (https://creativemcp.com/, index: https://creativemcp.com/llms.txt)
 copyright: © 2026 Zach Shallbetter (https://github.com/zachshallbetter/creative-mcp/blob/main/NOTICE.md)
 ---
@@ -78,7 +78,7 @@ Tool counts, exact coverage, evidence levels and known gaps are in the [Capabili
 - macOS or Windows for the listed desktop server integrations. macOS may prompt you to authorize Terminal or Node to control an Adobe app in System Settings → Privacy & Security → Automation.
 - The corresponding Adobe desktop app installed on the same computer. InDesign, Illustrator, Photoshop and After Effects guides specify 2023+; Premiere Pro requires 25.6+ and its MCP Bridge UXP plugin loaded.
 - An MCP client that can launch a command with arguments and environment variables and communicate over stdio.
-- Premiere Pro only: the UXP Developer Tool, to load the server’s plugin. The plugin’s port and bridge token must match the server’s. The [Premiere Pro guide](https://creativemcp.com/docs/implementations/premiere.html) walks through it.
+- Premiere Pro only: install the MCP Bridge plugin with `npx -y adobe-mcp-premiere install-plugin`, then open its panel in Premiere Pro. The plugin’s port and any configured token must match the server’s. The [Premiere Pro guide](https://creativemcp.com/docs/implementations/premiere.html) walks through it.
 
 Adobe app versions and backend support can differ by operation. Consult the app guide and the tool's `help` response for version-specific behavior.
 
@@ -143,13 +143,13 @@ For Claude Desktop, edit its MCP server configuration file. Cursor, Warp and oth
 "mcpServers": {
 "illustrator": {
 "command": "npx",
-"args": ["-y", "adobe-mcp-illustrator@0.9.1"]
+"args": ["-y", "adobe-mcp-illustrator@0.9.2"]
 }
 }
 }
 ```
 
-Pin the package version when you need repeatable team setups; check npm for the current published version before updating the pin.
+Illustrator 0.9.2 fixes the startup error in 0.9.1. If your client pins 0.9.1, update the pin and reconnect. Check npm before updating shared setup instructions.
 
 ### Install with Homebrew
 
@@ -167,7 +167,7 @@ claude mcp add aftereffects -- adobe-mcp-aftereffects
 claude mcp add premiere -- adobe-mcp-premiere
 ```
 
-Register only the servers for the apps you have; `creative-mcp setup` does that for you.
+Register the servers for the apps you have. `creative-mcp setup` can register them for you. The current Homebrew formula installs Suite 0.3.0, which includes Illustrator 0.9.0. To run Illustrator 0.9.2, use the standalone npm configuration above.
 
 ## Suite coordinator
 
@@ -259,7 +259,7 @@ Load the MCP Bridge panel, match its port and optional token to the server, and 
 
 [Read the Premiere Pro guide ↗](https://creativemcp.com/docs/implementations/premiere.html)
 
-Premiere Pro validation status: the repository guide says the server has not yet been tested against a real Premiere Pro session. Script checks and a stand-in test DOM do not establish live-app validation. See the guide’s “What is not certain yet” section.
+Premiere Pro validation status: the installer, bridge connection and status probe were verified on Premiere Pro 27.0 on macOS. The editing scripts have static and stubbed test coverage. Live editing-tool validation is pending.
 
 ## Plan a first workflow
 
