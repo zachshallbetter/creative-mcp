@@ -3,7 +3,7 @@ title: "Premiere Pro implementation"
 description: "Drive Premiere Pro from an AI agent: sequences, timeline edits, markers, effects, captions and export, through a local UXP bridge. Setup and configuration."
 url: https://creativemcp.com/docs/implementations/premiere.html
 author: Zach Shallbetter (https://creativemcp.com/about.html)
-modified: 2026-11-03T14:32:15-08:00
+modified: 2026-12-18T00:33:32-08:00
 site: Creative MCP (https://creativemcp.com/, index: https://creativemcp.com/llms.txt)
 copyright: © 2026 Zach Shallbetter (https://github.com/zachshallbetter/creative-mcp/blob/main/NOTICE.md)
 ---
@@ -36,13 +36,13 @@ Prerequisites
 
 ### What you need
 
-Premiere Pro 25.6+; Node.js 18+; macOS or Windows; UXP Developer Tool to load the plugin until the package provides a published installation route.
+Premiere Pro 25.6+; Node.js 18+; macOS or Windows; the MCP Bridge plugin. Install it with `npx -y adobe-mcp-premiere install-plugin` or load it through the UXP Developer Tool.
 
 Package: `adobe-mcp-premiere`. Add it as a local stdio MCP server using [CLI & client configuration](https://creativemcp.com/docs/cli.html).
 
 ## API and content conventions
 
-The package guide says not yet tested against a real Premiere Pro session. Read its security, version-specific API limitations, connection steps and “What is not certain yet” section before production use.
+The installer, bridge connection and status probe were verified on Premiere Pro 27.0 on macOS. Live editing-tool validation is pending. See the package guide for platform setup and API version requirements.
 
 Discover the running package’s exact tool names and JSON input schemas through MCP `tools/list`. If the server provides `help`, use it to inspect a tool or category. Schemas from a different package version may not match.
 

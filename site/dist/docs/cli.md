@@ -3,7 +3,7 @@ title: "CLI & configuration"
 description: "The creative-mcp installer: setup, doctor, update, add and remove. Plus launch commands, Suite app selection and configuration for each server."
 url: https://creativemcp.com/docs/cli.html
 author: Zach Shallbetter (https://creativemcp.com/about.html)
-modified: 2026-11-14T18:34:36-08:00
+modified: 2026-12-18T00:33:32-08:00
 site: Creative MCP (https://creativemcp.com/, index: https://creativemcp.com/llms.txt)
 copyright: © 2026 Zach Shallbetter (https://github.com/zachshallbetter/creative-mcp/blob/main/NOTICE.md)
 ---
@@ -87,7 +87,7 @@ brew trust zachshallbetter/tap
 brew install zachshallbetter/tap/adobe-mcp
 ```
 
-Installed commands: `adobe-mcp-suite`, `adobe-mcp-indesign`, `adobe-mcp-indesign-uxp-bridge`, `adobe-mcp-illustrator`, `adobe-mcp-photoshop`, `adobe-mcp-premiere` and `adobe-mcp-aftereffects`. Point your client at the command name instead of `npx`.
+Installed commands: `adobe-mcp-suite`, `adobe-mcp-indesign`, `adobe-mcp-indesign-uxp-bridge`, `adobe-mcp-illustrator`, `adobe-mcp-photoshop`, `adobe-mcp-premiere` and `adobe-mcp-aftereffects`. Point your client at the installed command. Suite 0.3.0 bundles Illustrator 0.9.0. Use the [standalone npm configuration](https://creativemcp.com/docs/getting-started.html#clients) for Illustrator 0.9.2.
 
 ## Suite app selection
 
@@ -109,14 +109,14 @@ git clone https://github.com/zachshallbetter/adobe-mcp.git
 cd adobe-mcp
 npm install
 
-# Suite coordinator
+# Suite from source
 node packages/suite/src/index.js --apps indesign,illustrator
 
 # Standalone MCP server
 node packages/illustrator/src/index.js
 ```
 
-These entrypoints stay open and speak MCP over stdio, so a client should launch them. The repository’s root scripts are for development checks, not a separate product CLI:
+These entrypoints speak MCP over stdio. The Suite on main also exposes prefixed app tools. The published Suite 0.3.0 exposes the two cross-app workflows. The repository’s root scripts are for development checks, not a separate product CLI:
 
 ```
 npm run check
