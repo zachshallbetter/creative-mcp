@@ -1,9 +1,9 @@
 # Creative MCP
 
 **Local MCP servers that connect AI agents to the creative tools you already use.**
-Created by [Zach Shallbetter](https://zachshallbetter.com/) · [creativemcp.com](https://creativemcp.com)
+[creativemcp.com](https://creativemcp.com)
 
-Creative MCP is a series of independent, open [Model Context Protocol](https://modelcontextprotocol.io) implementations for creative software. Each tool lives in its own repository. This repository is the series' home: the website and docs, the catalogue of tools, the `creative-mcp` installer and the conventions every tool follows.
+Creative MCP is an independent project by [Zach Shallbetter](https://zachshallbetter.com/), separate from Adobe, Blender, Anthropic, and similarly named MCP packages. Each open [Model Context Protocol](https://modelcontextprotocol.io) implementation lives in its own repository. This repository holds the website, docs, tool catalogue, `creative-mcp` installer, and shared conventions.
 
 ## How setup works
 

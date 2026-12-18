@@ -38,7 +38,7 @@ Key facts:
 {tool_facts}
 - The projects are independent. A client can load both, but moving files between Adobe apps and Blender is a user-managed handoff.
 - Capability status is reported as Documented, Implemented, Tested or Validated; those levels are distinct and a lower level never implies a higher one.
-- Created by Zach Shallbetter (https://zachshallbetter.com/).
+- Creative MCP is an independent project by Zach Shallbetter (https://zachshallbetter.com/), separate from Adobe, Blender, Anthropic, and similarly named MCP packages.
 - Website, docs and the series catalogue (https://creativemcp.com/registry.json) are open source at https://github.com/zachshallbetter/creative-mcp.
 - Each tool has its own repository and release cycle; they share the Homebrew tap `zachshallbetter/tap`. One installer sets up the series: `brew install zachshallbetter/tap/creative-mcp` then `creative-mcp setup` (detects apps and MCP clients, installs, registers only what is missing, verifies; safe to rerun; macOS fully supported). `creative-mcp doctor` checks servers, running apps and client registrations; `creative-mcp update` and `creative-mcp remove` handle the rest. The installer is built from the catalogue.
 
